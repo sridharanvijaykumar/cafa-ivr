@@ -112,12 +112,13 @@ cafa-ivr compare \
   --baseline baseline/summary.csv \
   --candidate candidate/summary.csv \
   --max-asr-ifr-delta 0.02 \
-  --max-ceer-delta 0.01
+  --max-ceer-delta 0.01 \
+  --max-cier-delta 0.02
 ```
 
 The default numeric gates are examples for tooling demonstration, not universal acceptance criteria. Production teams should govern their own thresholds by risk tier and historical baseline.
 
-Every enabled gate requires a present, numeric, finite metric in both summaries and fails closed on invalid input. Datasets without critical-entity annotations must explicitly disable that optional gate with `--no-ceer-gate`.
+Every enabled gate requires a present, numeric, finite metric in both summaries and fails closed on invalid input. Datasets without critical-entity annotations must explicitly disable that optional gate with `--no-ceer-gate`. Datasets without impact-level annotations must explicitly disable the CIER gate with `--no-cier-gate`.
 
 ## Integration contract
 

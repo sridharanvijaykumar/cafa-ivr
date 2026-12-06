@@ -78,6 +78,7 @@ def cmd_compare(args):
     rules = [
         ("asr_ifr", args.max_asr_ifr_delta),
         ("ceer", None if getattr(args, "no_ceer_gate", False) else args.max_ceer_delta),
+        ("cier", None if getattr(args, "no_cier_gate", False) else args.max_cier_delta),
         ("wer", args.max_wer_delta),
     ]
     checks = []
@@ -135,6 +136,17 @@ def build_parser():
         "--no-ceer-gate",
         action="store_true",
         help="explicitly disable CEER comparison for a dataset without critical-entity annotations",
+    )
+    c.add_argument(
+        "--max-cier-delta",
+        type=float,
+        default=0.02,
+        help="max allowed candidate-minus-baseline delta in impact-weighted task-error rate",
+    )
+    c.add_argument(
+        "--no-cier-gate",
+        action="store_true",
+        help="explicitly disable CIER comparison for a dataset without impact-level annotations",
     )
     c.add_argument("--max-wer-delta", type=float, default=None)
     c.set_defaults(func=cmd_compare)
