@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Behaviour changes
+
+- The `compare` release gate now includes a CIER delta check, ordered asr_ifr → ceer → **cier** → wer. The gate is on by default and fails closed: a summary without `cier` fails with the missing-metric message, exactly as the CEER gate does. This is a breaking change for pipelines that compare summaries without impact-level annotations; migrate with one flag (`--no-cier-gate`) or one annotation column (`impact_level`). `--max-cier-delta` defaults to `0.02` (2 percentage points of L4-weighted failures per 100 trials). No scorer, schema, or weight changes.
+
 ## 1.1.0 - 2026-08-24
 
 ### Behaviour changes
