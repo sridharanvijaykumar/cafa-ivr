@@ -122,7 +122,7 @@ Every enabled gate requires a present, numeric, finite metric in both summaries 
 
 ## Integration contract
 
-CAFA-IVR does not require a specific ASR, NLU, contact-center platform, or agent architecture. An adapter only needs to populate the trial-result fields described in `docs/CAFA-IVR_SPEC_v1.0.md`.
+CAFA-IVR does not require a specific ASR, NLU, contact-center platform, or agent architecture. Use the [trial CSV field guide](docs/TRIAL_CSV_FIELDS.md) to map your adapter’s output to the [reference specification](docs/CAFA-IVR_SPEC_v1.0.md).
 
 Possible integrations include:
 
