@@ -20,6 +20,8 @@ pip install -e . --no-build-isolation
 python -m unittest discover -s tests -v
 ```
 
+If you’re adding an adapter, check the [trial CSV field guide](docs/TRIAL_CSV_FIELDS.md) before exporting your first run.
+
 ## Evidence rules
 
 Do not submit fabricated or estimated empirical results as measurements. Any benchmark contribution must identify the source corpus, license, ASR/NLU configuration, frozen model/version, and scoring procedure.
